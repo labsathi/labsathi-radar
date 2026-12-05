@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e"><title>Labsathi Edu Radar</title>
+<style>:root{--bg:#f6f8f7;--c:#fff;--t:#14201e;--m:#5b6b68;--a:#0f766e;--s:#e8f4f2;--b:#dbe5e2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1514;--c:#16201e;--t:#e8f0ee;--m:#9ab0ab;--a:#2dd4bf;--s:#12302c;--b:#26362f}}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:760px;margin:auto;padding:14px 16px}h1{margin:0;font-size:22px}h1 span{color:var(--a)}
+.m{color:var(--m);font-size:12px}nav{display:flex;gap:6px;max-width:760px;margin:auto;padding:0 16px;overflow-x:auto}
+button{border:1px solid var(--b);background:var(--c);color:var(--t);padding:8px 14px;border-radius:99px;font:inherit;cursor:pointer;white-space:nowrap}
+button.on{background:var(--a);color:#fff}.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px;margin:10px 0}
+.tag{background:var(--s);color:var(--a);padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.ad{background:var(--s);border-radius:10px;padding:7px 9px;margin-top:6px;font-size:14px}a{color:var(--a)}.d{float:right;font-weight:700;color:var(--a)}.h{display:none}</style></head><body>
+<header><h1>Labsathi <span>Edu Radar</span></h1><div class="m" id="up">Loading…</div></header>
+<nav><button class="on" data-t="n">Latest news</button><button data-t="c">Upcoming &amp; ad chances</button></nav>
+<main><div id="n"></div><div id="c" class="h"></div></main>
+<script>
+const EV=[["2026-12-22","National Mathematics Day","Promote Math Lab kits."],["2026-12-25","Christmas break","Gift-a-kit: science & robotics kits."],["2027-01-01","New Year","New-session lab upgrade offer."],["2027-01-14","Makar Sankranti / Pongal","Greeting + Play Way equipment."],["2027-01-26","Republic Day","RAA kits, Make-in-India lab goods."],["2027-02-01","Union Budget","Budget-spend lab offers for schools & colleges."],["2027-02-11","Vasant Panchami (approx.)","Books, art & music lab goods."],["2027-02-28","National Science Day","Biggest event: kits, microscopes, lab packages."],["2027-03-22","Holi (approx.)","Chemistry demo kits."],["2027-03-25","Fiscal year-end (GeM/tenders)","Push lab equipment + GeM help: +91 8933862239."],["2027-04-01","New session / admissions","Lab setup & renovation campaigns."],["2027-08-15","Independence Day","STEM kits, Atmanirbhar goods."],["2027-09-05","Teachers' Day","Teacher gifts, TLM discounts."],["2027-10-29","Diwali (approx.)","Festival sale, bulk school orders."],["2027-11-14","Children's Day","Play Way & DIY kits."]];
+const t0=new Date(new Date().toDateString()),q=s=>document.querySelector(s),e=s=>{const d=document.createElement("div");d.textContent=s;return d.innerHTML};
+q("#c").innerHTML=EV.map(v=>[Math.round((new Date(v[0])-t0)/864e5),v]).filter(x=>x[0]>=0).map(([n,v])=>`<div class="card"><span class="d">${n?n+" days":"Today"}</span><b>${e(v[1])}</b><div class="m">${v[0]}</div><div class="ad">Ad chance: ${e(v[2])}</div></div>`).join("");
+fetch("news.json?"+Date.now()).then(r=>r.json()).then(j=>{q("#up").textContent="News updated "+(j.updated?new Date(j.updated).toLocaleString("en-IN"):"— waiting for first run");
+q("#n").innerHTML=j.items.map(i=>`<div class="card"><span class="tag">${e(i.cat)}</span> <span class="m">${i.date?new Date(i.date).toLocaleDateString("en-IN"):""}</span><div><a href="${/^https:/.test(i.link)?i.link:"#"}" target="_blank" rel="noopener">${e(i.title)}</a></div></div>`).join("")||"<p>No news yet. Run the workflow once (see README).</p>"}).catch(()=>q("#up").textContent="Could not load news.");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));q("#n").classList.toggle("h",b.dataset.t!="n");q("#c").classList.toggle("h",b.dataset.t!="c")});
+</script></body></html>
